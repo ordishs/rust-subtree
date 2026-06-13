@@ -1,0 +1,30 @@
+[package]
+name = "subtree"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "A Rust library for efficiently managing Bitcoin SV Subtree transaction structures. Port of github.com/bsv-blockchain/go-subtree."
+license = "OpenBSV"
+
+[dependencies]
+sha2 = "0.10"
+thiserror = "2"
+memmap2 = { version = "0.9", optional = true }
+tempfile = { version = "3", optional = true }
+rayon = { version = "1.10", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+
+[dev-dependencies]
+criterion = "0.5"
+hex = "0.4"
+serde_json = "1"
+
+[[bench]]
+name = "subtree"
+harness = false
+
+[features]
+default = ["mmap", "parallel"]
+mmap = ["dep:memmap2", "dep:tempfile"]
+parallel = ["dep:rayon"]
+serde = ["dep:serde"]
